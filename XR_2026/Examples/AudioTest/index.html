@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="#">
+    <title>webaudio - sandbox</title>
+
+<div id="console-ui" style="z-index: 1000;"></div>
+
+	<script type="importmap">
+		{
+		"imports": {
+		  "three": "../../JS_Ext/ThreeJS/build/three.module.js",
+      "three/jsm/": "../../JS_Ext/ThreeJS/jsm/",
+      "Shared/": "../../SharedModules/",
+      "three-html-render/polyfill": "https://cdn.jsdelivr.net/npm/three-html-render/dist/polyfill.mjs"
+		  }
+		}
+	</script>
+    
+    
+    <script type="module" src="./build/Module.js"></script>
+    
+    <style>
+    html, body 
+    {
+        color: #f0f0f0;
+        background-color: #0f0f0f;
+        padding: 0;
+        margin: 0;
+        overflow: hidden;
+    }
+
+</style>
+</head>
+<body>
+		<audio id="song" loop preload="auto" style="display: none">
+			<source src="./assets/Sounds/PickMeMale.ogg" type="audio/ogg">
+			<!--source src="./assets/Sounds/358232_j_s_song.mp3" type="audio/mpeg"-->
+		</audio>
+		<audio id="skullbeatz" loop preload="auto" style="display: none">
+			<source src="./assets/Sounds/PickMeFeMale.ogg" type="audio/ogg">
+			<!--source src="./assets/Sounds/376737_Skullbeatz___Bad_Cat_Maste.mp3" type="audio/mpeg"-->
+		</audio>
+		<audio id="utopia" loop preload="auto" style="display: none">
+			<source src="./assets/Sounds/PickMeChild.ogg" type="audio/ogg">
+			<!--source src="./assets/Sounds/Project_Utopia.mp3" type="audio/mpeg"-->
+		</audio>
+		<div id="overlay">
+			<button id="startButton">Play</button>
+		</div>
+
+    <canvas></canvas>
+</body>
+</html>

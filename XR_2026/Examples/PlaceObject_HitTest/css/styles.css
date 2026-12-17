@@ -1,0 +1,136 @@
+/* Styles.css */
+
+body, main
+	{
+	color: #f0f0f0 ;
+	background-color: #0f0f0f ;
+  overflow: hidden;
+	}
+
+#overlay 
+    {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    }
+
+#Panel 
+    {
+    display: flex ;
+    flex-wrap: wrap ;
+    padding: 12px ;
+    justify-content: center ;
+    border: 1px solid white ;
+    border-radius: 4px ;
+    }
+
+#SelPanel, #TransPanel
+  {
+  display: flex ;
+  width: 100% ;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid white ;
+  border-radius: 4px ;
+  }
+
+#MovSliders, #ScaleSliders, #RotSliders
+  {
+  display: flex ;
+  width: 100% ;
+  flex-direction: column;
+  justify-content: center ;
+  }
+
+#TransPanel, #ScaleSliders, #RotSliders
+  {
+  display:none;
+  }
+
+#Panel button, #Panel select
+    {
+    border: none;
+    border-radius: 8px;
+    margin: 10px;
+    padding: 10px 14px;
+    font-size: 16px;
+    cursor: pointer;
+    }
+
+#Panel button.Sel
+  {
+  border: 3px solid rgb(0, 217, 255) ;
+  font-weight: bold;
+  font-size: 18px;
+  }
+
+#TransPanelButs, #PanelButs
+  {
+  display: flex ;
+  width: 100% ;
+  flex-direction: row;
+  justify-content: center ;
+  }
+
+#PolySel
+  {
+  width: 300px ;
+  }
+
+#PolySel option
+  {
+  font-size: 12px;
+  line-height: 12px;
+  padding: 4px ;
+  margin: 4px;
+  background-color: rgba(200, 200, 200, 0.5);
+  }
+
+#PlaceBtn
+  {
+  width: 120px ;
+  visibility: hidden;
+  }
+
+/* ----- Sliders ------ */
+
+.slider 
+  {
+  -webkit-appearance: none;
+  width: 90%;
+  height: 25px;
+  background: rgba(200, 200, 200, 0.5);
+  outline: none;
+  opacity: 0.7;
+  -webkit-transition: .2s;
+  transition: opacity .2s;
+  }
+
+.slider:hover { opacity: 1; }
+
+.slider::-webkit-slider-thumb 
+  {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 25px;
+  height: 25px;
+  background: #04AA6D;
+  cursor: pointer;
+  }
+
+.slider::-moz-range-thumb 
+  {
+  width: 25px;
+  height: 25px;
+  background: #04AA6D;
+  cursor: pointer;
+  }
+
+.Horiz-slider
+  {
+  display: flex ;
+  width: 100% ;
+  flex-direction: row;
+  justify-content: center ;
+  align-items: center ;
+  }

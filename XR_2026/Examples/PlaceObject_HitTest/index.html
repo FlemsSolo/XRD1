@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Three.js XR - PlaceObject</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="overlay">
+  <div id="Panel">
+    <div id="PanelButs">
+      <button id="ChoosePlaceBtn" name="ChoosePlaceBtn" class="Sel">Placement</button>
+      <button id="ChooseTransBtn" name="ChooseTransBtn">Transform</button>
+    </div>
+    <div id="SelPanel">
+      <!--label id="SelLab" for="PolySel">Choose Poly:</label-->
+      <select id="PolySel" name="PolySel"></select>
+      <button id="PlaceBtn" name="placeBtn">Place Poly</button>
+    </div>
+    <div id="TransPanel">
+      <div id="TransPanelButs">
+        <button id="TransMoveBtn" name="TransMoveBtn" class="Sel">Move</button>
+        <button id="TransScaleBtn" name="TransScaleBtn">Scale</button>
+        <button id="TransRotBtn" name="TransRotBtn">Rot</button>
+        <div id="SliderOut">BØF</div>
+      </div>
+
+      <div id="MovSliders">
+        <div class="Horiz-slider">
+        <div>Xt:</div>
+          <input type="range" min="-100" max="100" value="0" class="slider" 
+            id="MovXSlide">
+        </div>
+        <div class="Horiz-slider">
+        <div>Yt:</div>
+          <input type="range" min="-100" max="100" value="0" class="slider" 
+            id="MovYSlide">
+        </div>
+        <div class="Horiz-slider">
+        <div>Zt:</div>
+          <input type="range" min="-100" max="100" value="0" class="slider" 
+            id="MovZSlide">
+        </div>
+      </div>
+
+      <div id="ScaleSliders">
+        <div class="Horiz-slider">
+        <div>Xs:</div>
+          <input type="range" min="-100" max="100" value="0" class="slider" 
+            id="ScaleXSlide">
+        </div>
+        <div class="Horiz-slider">
+        <div>Ys:</div>
+          <input type="range" min="-100" max="100" value="0" class="slider" 
+            id="ScaleYSlide">
+        </div>
+        <div class="Horiz-slider">
+        <div>Zs:</div>
+          <input type="range" min="-100" max="100" value="0" class="slider" 
+            id="ScaleZSlide">
+        </div>
+      </div>
+      
+      <div id="RotSliders">
+        <div class="Horiz-slider">
+        <div>Xr:</div>
+          <input type="range" min="-100" max="100" value="0" class="slider" 
+            id="RotXSlide">
+        </div>
+        <div class="Horiz-slider">
+        <div>Yr:</div>
+          <input type="range" min="-100" max="100" value="0" class="slider" 
+            id="RotYSlide">
+        </div>
+        <div class="Horiz-slider">
+        <div>Zr:</div>
+          <input type="range" min="-100" max="100" value="0" class="slider" 
+            id="RotZSlide">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="console-ui" style="z-index: 1000;"></div>
+
+<script type="importmap">
+	{
+	"imports": {
+		"three": "../../JS_Ext/ThreeJS/build/three.module.js",
+				"three/jsm/": "../../JS_Ext/ThreeJS/jsm/",
+				"Shared/": "../../SharedModules/",
+				"three-html-render/polyfill": "https://cdn.jsdelivr.net/npm/three-html-render/dist/polyfill.mjs"
+		}
+	}
+</script>
+
+<script src="//cdn.jsdelivr.net/npm/eruda"></script>
+
+<script type="module">
+setupMobileDebug();
+
+function setupMobileDebug() {
+  // for image tracking we need a mobile debug console as it only works on android
+  // This library is very big so only use it while debugging - just comment it out when your app is done
+  const containerEl = document.getElementById("console-ui");
+  eruda.init({
+    container: containerEl
+  });
+  eruda.scale(1.15);
+  const devToolEl = containerEl.shadowRoot.querySelector('.eruda-dev-tools');
+  devToolEl.style.width = '100%'; // control the height of the dev tool panel
+  devToolEl.style.height = '50%'; // control the height of the dev tool panel
+
+}
+</script>
+
+<script src="./src/PlaceObject.js" type="module"></script>
+</body>
+</html>

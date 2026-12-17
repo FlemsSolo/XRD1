@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="#">
+  <title>XR Soma Cube Assembly</title>
+    
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<canvas></canvas>
+
+<div id="console-ui" style="z-index: 1000;"></div>
+
+<script type="importmap">
+	{
+	"imports": {
+		"three": "../../JS_Ext/ThreeJS/build/three.module.js",
+				"three/jsm/": "../../JS_Ext/ThreeJS/jsm/",
+				"Shared/": "../../SharedModules/",
+				"three-html-render/polyfill": "https://cdn.jsdelivr.net/npm/three-html-render/dist/polyfill.mjs"
+		}
+	}
+</script>
+ 
+<!--script src="//cdn.jsdelivr.net/npm/eruda"></script-->
+
+<script type="module">
+/*setupMobileDebug();
+
+function 
+setupMobileDebug() 
+  {
+  // for image tracking we need a mobile debug console as it only works on android
+  // This library is very big so only use it while debugging - just comment it out when your app is done
+  const containerEl = document.getElementById("console-ui");
+  eruda.init({ container: containerEl });
+  eruda.scale(1.15);
+  const devToolEl = containerEl.shadowRoot.querySelector('.eruda-dev-tools');
+  devToolEl.style.width = '100%'; // control the width of the dev tool panel
+  devToolEl.style.height = '35%'; // control the height of the dev tool panel
+  }*/
+</script>
+<script type="module" src="./src/MainModule.js"></script>
+</body>
+</html>
