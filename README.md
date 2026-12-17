@@ -1,6 +1,8 @@
 # XRD1
 Xtended Reality Course Efterår 2026
 
+![Alt text](WebXR_Logo.webp)
+
 ## Blog Poster
 - [Alle Blog Poster er samlet i en fil : DevBlog_WebXrIsKing_354019.pdf ](./DevBlog_WebXrIsKing_354019.pdf)
 
