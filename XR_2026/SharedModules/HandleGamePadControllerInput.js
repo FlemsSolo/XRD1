@@ -168,7 +168,7 @@ TPadXmove({detail})
         LastSelObj.rotation.y -= Globs.QuarterPi * 0.5 ;
         }
       // Rotate Object right
-      if (detail.value <- TpadSlack) 
+      if (detail.value < -TpadSlack) 
         {
         LastSelObj.rotation.y += Globs.QuarterPi * 0.5 ;
         }
@@ -179,12 +179,12 @@ TPadXmove({detail})
     // Dont Erase Fishing Yet !
     //if (FishingController !== null) return ;
 
-    // Rotate Cam left
+    // Rotate Camera Group left
     if (detail.value > TpadSlack) 
       {
       Globs.CameraGroup.rotation.y -= Globs.QuarterPi ; //console.log("-RotY") ;
       }
-    // Rotate Cam right
+    // Rotate Camera Group right
     if (detail.value < -TpadSlack) 
       {
       Globs.CameraGroup.rotation.y += Globs.QuarterPi ; //console.log("RotY") ;

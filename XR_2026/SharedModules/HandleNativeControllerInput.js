@@ -31,15 +31,15 @@ onSelectStart( event )
 
   const intersections = getIntersections( controller ) ;
 
-  if ( intersections.length > 0 ) 
+  if ( intersections.length > 0 )  // We Intersect An Object
     {
     const intersection = intersections[ 0 ];
 
     const TheObj = intersection.object;
     const HitPos = TheObj.position.clone();
 
-    if (TheObj.userData.Platemesh === true) // Need To Turn PlateMesh Off Here !
-      {console.log("TheObj",TheObj);
+    if (TheObj.userData.Platemesh === true) // Need To Turn Intro PlateMesh Off Here !
+      {
       TheObj.visible = false ;
       TheObj.material.opacity = 0.0 ;
       Globs.LastSelObj = null ;
@@ -64,7 +64,7 @@ onSelectStart( event )
       if (Globs.LastSelObj !== null) // Remove Name Tag while draggin
         Globs.LastSelObj.remove(Globs.NameTagConsolePlane.Plane) ;
 
-      Globs.LastSelObj = null ;
+      Globs.LastSelObj = null ; // No Selected Object While Draggin
       }
     
     controller.userData.GrabbedObj = TheObj;
@@ -73,7 +73,7 @@ onSelectStart( event )
     const line = controller.getObjectByName( 'line' );
     line.scale.z = intersection.distance;
     }
-  else
+  else // We Don't Intersect Any Object
     {
     if (Globs.LastSelObj !== null) 
       {
@@ -91,7 +91,7 @@ onSelectEnd( event )
   {
   const controller = event.target;
 
-  if ( controller.userData.GrabbedObj !== undefined ) 
+  if ( controller.userData.GrabbedObj !== undefined ) // We Are Grabbing An Object
     {
     Globs.LastSelObj = controller.userData.GrabbedObj;
      
