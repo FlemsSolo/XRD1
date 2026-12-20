@@ -1,0 +1,21 @@
+### Old ThreeJS Libs ###
+/XR_2026/JS_Ext/ThreeJS - 185/
+/XR_2026/JS_Ext/ThreeJS - 186/
+
+### Blender Files ###
+*.blend
+*.blend1
+
+### Sound Files ###
+*.wav
+
+### ZIP Files ###
+*.zip
+
+### 3D Obj Files ###
+*.obj
+*.mtl
+
+### VS Code ###
+.vscode/
+*.code-workspace
