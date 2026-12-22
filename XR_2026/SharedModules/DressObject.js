@@ -31,14 +31,14 @@ DressObject(sceneID, LoadedGLTF, Rota, Scale, Position, UserData = {})
     Globs.mixers.push( mixer );
     }
 
-  /*LoadedGLTF.scene.traverse ( function ( child )
+  LoadedGLTF.scene.traverse ( function ( child )
     {
-    if ( child.isTHREE.Mesh )
+    if ( child.isMesh )
         {
         child.castShadow = true;
         child.receiveShadow = true;
         }
-    });*/
+    });
   
   // Find The BBox Encompassing The Whole Scene
   let BBox = Globs.ApplyBBox(TheScene) ; // BBox Computed Here !

@@ -151,8 +151,8 @@ renderer.shadowMap.autoUpdate = true;
 renderer.useLegacyLights = false;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.localClippingEnabled = false;
-//renderer.toneMapping = THREE.ReinhardToneMapping;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMapping = THREE.ReinhardToneMapping;
+//renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
 Globs.renderer = renderer ;
 
@@ -347,6 +347,7 @@ XR_Controllers[1].grip;
 
 // Lights ----------------------------------------------------------------------
 
+// Hemis Don't Cast Shadows !
 const hemiLightScene = new THREE.HemisphereLight( 200 ); // HemiSphere Light Covering Scene
 hemiLightScene.color.setHSL( 0.6, 1, 0.6 ); // SkyColor
 hemiLightScene.groundColor.setHSL( 0.02, 1, 0.75 );
@@ -357,6 +358,7 @@ hemiLightScene.position.set( 0, 0, 0 ).multiplyScalar(Globs.GlobalScale) ;
 
 const SpotPosi = 
   new THREE.Vector3( 0, 0.9 * Globs.sceneRadius, 0 ).multiplyScalar(Globs.GlobalScale) ;
+console.log("SpotPosi",SpotPosi);
 
 const SpotSphere = new THREE.CircleGeometry(5, 16); // Fake Sun Disc Object
 const SpotObject = new THREE.Mesh( SpotSphere, 
@@ -367,29 +369,31 @@ const SpotObject = new THREE.Mesh( SpotSphere,
 
 SpotObject.rotation.set(0.5*Globs.Pi, 0, 0);
 SpotObject.position.copy(SpotPosi) ;
+SpotObject.castShadow = false;
 scene.add( SpotObject );
 
 const SunSpot = new THREE.SpotLight( 0xDDDDDD, 0.8 ); // Greyish Sun SunSpot -------
-SunSpot.position.copy(SpotPosi) ;
+SunSpot.position.copy(SpotPosi) ; console.log("SunSpot.position",SunSpot.position);
+SunSpot.target.position.set(0, -0.1, -2) ;
 
 SunSpot.castShadow = true;
 
-SunSpot.shadow.mapSize.width = 2048 ; //4096; //8192 ;
-SunSpot.shadow.mapSize.height = 2048 ; //4096; //8192 ;
+SunSpot.shadow.mapSize.width = 1024 ; //2048 ; //8192 ;
+SunSpot.shadow.mapSize.height = 1024 ; //2048 ; //8192 ;
 SunSpot.shadow.bias = -0.001 ;
 
-SunSpot.shadow.camera.near = 10 * Globs.GlobalScale ;
-SunSpot.shadow.camera.far = 1000 * Globs.GlobalScale ;
+SunSpot.shadow.camera.near = 0.5 * Globs.sceneRadius * Globs.GlobalScale ;
+SunSpot.shadow.camera.far = 1.1 * Globs.sceneRadius * Globs.GlobalScale ;
 
-SunSpot.penumbra = 0.25;
-SunSpot.angle = 0.5;
-SunSpot.intensity = 200 * Globs.GlobalScale;
-SunSpot.decay = 0.5 ;
-//SunSpot.add(new THREE.SunSpotHelper(SunSpot)) ;
+SunSpot.angle = 0.025 * Globs.HalfPi ;
+SunSpot.penumbra = 0.1; // [0:1]
+SunSpot.intensity = 10 * Globs.GlobalScale;
+SunSpot.decay = 0.01 ;
+//SunSpot.add(new THREE.SpotLightHelper(SunSpot)) ;
 
 //-- Ambient Light To The Whole Scene -------------------------------------------------------
 
-const AmbientWholeScene = new THREE.AmbientLight(0xffffff); 
+const AmbientWholeScene = new THREE.AmbientLight(0xf0f0f0); 
 AmbientWholeScene.intensity = 0.4;
 
 //-- Light To Lucy Statue
@@ -444,7 +448,8 @@ bake( resolution )
 //-- Turn On / Off Lights ------------------------------------------------------------------
 
 scene.add( hemiLightScene );  //scene.add( hemiLightSceneHelper );
-scene.add( SunSpot ); 
+scene.add( SunSpot );
+scene.add( SunSpot.target ); // add target to the scene
 //scene.add(AmbientWholeScene);
 scene.add( LucyLight ); //scene.add( pointLightHelperLucy );
 
@@ -502,8 +507,8 @@ Globs.NonClickableObjects.push(floor) ;
 
 let floorMat = new THREE.MeshStandardMaterial( 
   {
-  roughness: 0.8,
-  color: 0xffffff,
+  //roughness: 0.8,
+  color: 0xf0f0f0,
   metalness: 0.2,
   bumpScale: 1
   } );
@@ -511,6 +516,7 @@ let floorMat = new THREE.MeshStandardMaterial(
 const WrapStyle = THREE.RepeatWrapping;
 
 const textureLoader = new THREE.TextureLoader();
+
 textureLoader.load( './assets/Textures/hardwood2_diffuse.jpg', function ( map ) 
   {
   map.wrapS = WrapStyle;
