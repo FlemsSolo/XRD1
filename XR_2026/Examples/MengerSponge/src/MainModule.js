@@ -348,9 +348,10 @@ XR_Controllers[1].grip;
 // Lights ----------------------------------------------------------------------
 
 // Hemis Don't Cast Shadows !
-const hemiLightScene = new THREE.HemisphereLight( 200 ); // HemiSphere Light Covering Scene
-hemiLightScene.color.setHSL( 0.6, 1, 0.6 ); // SkyColor
+// HemiSphere Light Covering Scene
+const hemiLightScene = new THREE.HemisphereLight(new THREE.Color("hsl(30%, 50%, 30%)")); 
 hemiLightScene.groundColor.setHSL( 0.02, 1, 0.75 );
+hemiLightScene.intensity = 0.5 ;
 hemiLightScene.position.set( 0, 0, 0 ).multiplyScalar(Globs.GlobalScale) ;
 //const hemiLightSceneHelper = new THREE.HemisphereLightHelper( hemiLightScene, 500 );
 
@@ -378,23 +379,23 @@ SunSpot.target.position.set(0, -0.1, -2) ;
 
 SunSpot.castShadow = true;
 
-SunSpot.shadow.mapSize.width = 1024 ; //2048 ; //8192 ;
-SunSpot.shadow.mapSize.height = 1024 ; //2048 ; //8192 ;
+SunSpot.shadow.mapSize.width = 2048 ; //8192 ;
+SunSpot.shadow.mapSize.height = 2048 ; //8192 ;
 SunSpot.shadow.bias = -0.001 ;
 
-SunSpot.shadow.camera.near = 0.5 * Globs.sceneRadius * Globs.GlobalScale ;
+SunSpot.shadow.camera.near = 0.125 * Globs.sceneRadius * Globs.GlobalScale ;
 SunSpot.shadow.camera.far = 1.1 * Globs.sceneRadius * Globs.GlobalScale ;
 
 SunSpot.angle = 0.025 * Globs.HalfPi ;
 SunSpot.penumbra = 0.1; // [0:1]
 SunSpot.intensity = 10 * Globs.GlobalScale;
-SunSpot.decay = 0.01 ;
+SunSpot.decay = 0.25 ;
 //SunSpot.add(new THREE.SpotLightHelper(SunSpot)) ;
 
 //-- Ambient Light To The Whole Scene -------------------------------------------------------
 
 const AmbientWholeScene = new THREE.AmbientLight(0xf0f0f0); 
-AmbientWholeScene.intensity = 0.4;
+AmbientWholeScene.intensity = 0.2;
 
 //-- Light To Lucy Statue
 
