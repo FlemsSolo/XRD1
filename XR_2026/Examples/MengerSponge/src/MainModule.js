@@ -151,7 +151,8 @@ renderer.shadowMap.autoUpdate = true;
 renderer.useLegacyLights = false;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.localClippingEnabled = false;
-renderer.toneMapping = THREE.ReinhardToneMapping;
+//renderer.toneMapping = THREE.ReinhardToneMapping;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
 Globs.renderer = renderer ;
 
@@ -788,6 +789,13 @@ new THREE.Vector3( 0, 7.15, -12),
 //console.log("LucyObj",LucyObj) ;
 // In The Future Find Out Why metalness is 1. Should we add an occlusion Map ?
 LucyObj.children[1].children[0].children[0].material.metalness = 0 ;
+
+/* // Produces Shader Error ! Why ?
+LucyObj.children[1].children[0].children[0].material.metalness = 0.0 ;
+LucyObj.children[1].children[0].children[0].material.roughness = 0.0 ;
+LucyObj.children[1].children[0].children[0].material.transmission = 0.8;
+LucyObj.children[1].children[0].children[0].material.ior = 1.5;
+LucyObj.children[1].children[0].children[0].material.thickness = 0.01;*/
 
 UrlID = 3 ;
 DressObject(UrlID, LoadedThings[UrlID], Globs.Turn180Deg, 
