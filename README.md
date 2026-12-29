@@ -10,7 +10,7 @@ Xtended Reality Course Efterår 2026
 
 ## YouTube Videos
 - [AR Video : https://youtu.be/Y3uTdqx3g5M](https://youtu.be/Y3uTdqx3g5M)
-- [VR Video : https://youtu.be/y2VmXPAHKXQ]((https://youtu.be/y2VmXPAHKXQ))
+- [VR Video : https://youtu.be/y2VmXPAHKXQ](https://youtu.be/y2VmXPAHKXQ)
 
 <br>
 
